@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360">
+  <!-- Relief du papier aquarelle (grain « torchon ») éclairé en lumière rasante -->
+  <filter id="relief" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="5" seed="7" stitchTiles="stitch" result="bruit"/>
+    <feDiffuseLighting in="bruit" surfaceScale="1.6" diffuseConstant="1" lighting-color="#fffaf0" result="lumiere">
+      <feDistantLight azimuth="235" elevation="58"/>
+    </feDiffuseLighting>
+    <feColorMatrix in="lumiere" type="matrix"
+      values="0 0 0 0 0.42
+              0 0 0 0 0.35
+              0 0 0 0 0.26
+              -0.9 0 0 0 0.9"/>
+  </filter>
+  <!-- Fibres fines, légèrement étirées -->
+  <filter id="fibres" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.5 0.2" numOctaves="2" seed="3" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix"
+      values="0 0 0 0 0.45
+              0 0 0 0 0.38
+              0 0 0 0 0.28
+              0 0 0 -1.6 1.05"/>
+  </filter>
+  <!-- Teinte irrégulière, comme un papier non couché -->
+  <filter id="nuages" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="3" seed="11" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix"
+      values="0 0 0 0 0.55
+              0 0 0 0 0.45
+              0 0 0 0 0.30
+              0 0 0 0.9 -0.42"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#nuages)" opacity=".36"/>
+  <rect width="100%" height="100%" filter="url(#relief)" opacity=".24"/>
+</svg>

@@ -1,0 +1,23 @@
+CARTE POUR SARKIS
+
+ADRESSE (GitHub Pages)
+   https://gandoulfe.github.io/merci-sarkis/
+
+LIENS PERSONNALISÉS
+   https://gandoulfe.github.io/merci-sarkis/?pour=Marie
+   https://gandoulfe.github.io/merci-sarkis/?pour=Jean%20et%20Lucie   (%20 = espace)
+   Le prénom s'affiche sur l'enveloppe et au verso.
+
+MUSIQUE
+   musique.mp3 = « Petite Valse », composition de Sarkis, jouée avec le
+   piano Salamander (Yamaha C5). Elle démarre en fondu dès qu'on ouvre
+   l'enveloppe ; le bouton en haut à droite permet de la mettre en pause.
+   Sur iPhone, le son est coupé si le bouton « silencieux » est activé.
+
+PHOTOS DU VERSO
+   img/photo-1.webp à photo-10.webp défilent toutes les 4,5 secondes.
+
+MODIFIER LA CARTE
+   Modifiez les fichiers, puis dans ce dossier :
+     git add -A && git commit -m "Mise à jour" && git push
+   Le site se met à jour en une minute environ.
