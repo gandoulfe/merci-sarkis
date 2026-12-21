@@ -411,7 +411,13 @@
   function stopSlides() { clearInterval(slideTimer); slideTimer = null; }
   music.addEventListener("play", startSlides);
   music.addEventListener("pause", stopSlides);
-  music.addEventListener("ended", stopSlides);
+  // À la fin de la valse, on revient en fondu sur la première photo (la terrasse).
+  music.addEventListener("ended", () => {
+    stopSlides();
+    slides[cur].classList.remove("on");
+    cur = 0;
+    slides[0].classList.add("on");
+  });
 
   // Téléchargement : recto et verso côte à côte dans une image PNG
   function loadImg(src) {
