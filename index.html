@@ -387,7 +387,7 @@
     const p = music.play();
     let v = 0;
     fadeTimer = setInterval(() => { v = Math.min(1, v + .04); music.volume = v; if (v >= 1) clearInterval(fadeTimer); }, 100);
-    (p || Promise.resolve()).then(() => setBtn(true)).catch(() => { clearInterval(fadeTimer); setBtn(false); });
+    (p || Promise.resolve()).then(() => setBtn(true)).catch(() => { clearInterval(fadeTimer); setBtn(false); startSlides(); });
   }
   music.addEventListener("ended", () => setBtn(false));
   musicBtn.addEventListener("click", () => {
@@ -396,15 +396,22 @@
   });
 
   // Diaporama des photos au verso
+  // Il défile pendant la musique et s'arrête avec elle (pause ou fin du morceau).
   const slides = [...document.querySelectorAll("#photos > *")];
-  let cur = 0;
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(() => {
+  let cur = 0, slideTimer = null;
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function startSlides() {
+    if (slideTimer || calme) return;
+    slideTimer = setInterval(() => {
       slides[cur].classList.remove("on");
       cur = (cur + 1) % slides.length;
       slides[cur].classList.add("on");
     }, 4500);
   }
+  function stopSlides() { clearInterval(slideTimer); slideTimer = null; }
+  music.addEventListener("play", startSlides);
+  music.addEventListener("pause", stopSlides);
+  music.addEventListener("ended", stopSlides);
 
   // Téléchargement : recto et verso côte à côte dans une image PNG
   function loadImg(src) {
