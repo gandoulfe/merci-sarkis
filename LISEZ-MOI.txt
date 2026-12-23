@@ -15,7 +15,7 @@ MUSIQUE
    Sur iPhone, le son est coupé si le bouton « silencieux » est activé.
 
 PHOTOS DU VERSO
-   img/photo-1.webp à photo-16.webp défilent toutes les 4,5 secondes.
+   img/photo-1.webp à photo-18.webp défilent toutes les 4,5 secondes.
 
 MODIFIER LA CARTE
    Modifiez les fichiers, puis dans ce dossier :
