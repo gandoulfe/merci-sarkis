@@ -8,6 +8,11 @@ LIENS PERSONNALISÉS
    https://gandoulfe.github.io/merci-sarkis/?pour=Jean%20et%20Lucie   (%20 = espace)
    Le prénom s'affiche sur l'enveloppe et au verso.
 
+VERSION ARMÉNIENNE
+   Ajoutez &lang=hy à la fin du lien :
+   https://gandoulfe.github.io/merci-sarkis/?pour=Marie&lang=hy
+   Le prénom s'affiche tel qu'il est écrit dans le lien (?pour=Մարի possible).
+
 MUSIQUE
    musique.mp3 = « Petite Valse », composition de Sarkis, jouée avec le
    piano Salamander (Yamaha C5). Elle démarre en fondu dès qu'on ouvre

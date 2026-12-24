@@ -244,6 +244,18 @@
   }
   .tbtn svg { width: 18px; height: 18px; }
 
+  /* ---------- Version arménienne ---------- */
+  :lang(hy) body, :lang(hy) .env-to, :lang(hy) .env-hint .sound, :lang(hy) .tbtn.pill,
+  :lang(hy) .back .pour, :lang(hy) .back .credit {
+    font-family: "Noto Serif Armenian", "Mshtakan", Georgia, serif; font-style: normal;
+  }
+  :lang(hy) .env-hint .sound { font-size: clamp(16px, 4.4vw, 21px); line-height: 1.5; }
+  :lang(hy) .env-hint, :lang(hy) .hint { letter-spacing: .02em; }
+  :lang(hy) .tbtn.pill { font-size: 15px; }
+  :lang(hy) .back .pour { font-size: 4.8cqw; }
+  :lang(hy) .back .message { font-size: 3.9cqw; line-height: 1.8; }
+  :lang(hy) .back .credit { font-size: 2.8cqw; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: .01s !important; animation: none !important; }
   }
@@ -320,6 +332,57 @@
   const $ = (id) => document.getElementById(id);
   const envScene = $("envScene"), envelope = $("envelope"), cardScene = $("cardScene");
   const card = $("card"), tilt = $("tilt"), hint = $("hint"), toolbar = $("toolbar");
+
+  // Langue : français, ou arménien occidental avec ...?pour=Marie&lang=hy
+  const hy = (new URLSearchParams(location.search).get("lang") || "").toLowerCase() === "hy";
+  const T = hy ? {
+    titre: "Շնորհակալ ենք, որ ընկերակցեցաք Սարգիսին",
+    message: ["Շնորհակալ ենք, որ ընկերակցեցաք Սարգիսին", "Մինչեւ ճամբուն ծայրը…"],
+    noms: "Անահիտ, Հայկ եւ Դաւիթ",
+    credit: "Նկարը եւ «Փոքրիկ վալս»ը՝ Սարգիս Նազարի",
+    ecouter: "♪ Լսել իր «Փոքրիկ վալս»ը",
+    enCours: "❚❚ Փոքրիկ վալս",
+    ariaEcouter: "Լսել Սարգիսին «Փոքրիկ վալս»ը",
+    ariaPause: "Դադրեցնել երաժշտութիւնը",
+    police: '"Noto Serif Armenian"', policeItalique: '"Noto Serif Armenian"', italique: "",
+    tailles: { pour: .048, message: .039, credit: .028 }
+  } : {
+    message: ["Merci d'avoir accompagné Sarkis", "Au bout du chemin…"],
+    noms: "Anaid, Haïg et David",
+    credit: "Peinture et « Petite Valse » de Sarkis Nazar",
+    ecouter: "♪ Écouter sa Petite Valse",
+    enCours: "❚❚ Petite Valse",
+    ariaEcouter: "Écouter la Petite Valse de Sarkis",
+    ariaPause: "Mettre la musique en pause",
+    police: "Prata", policeItalique: '"Cormorant Garamond"', italique: "italic ",
+    tailles: { pour: .055, message: .048, credit: .032 }
+  };
+  if (hy) {
+    document.documentElement.lang = "hy";
+    document.title = T.titre;
+    const police = document.createElement("link");
+    police.rel = "stylesheet";
+    police.href = "https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian&display=swap";
+    document.head.append(police);
+    const q = (s) => document.querySelector(s);
+    const lignes = (el, textes) => el.replaceChildren(textes[0], document.createElement("br"), textes[1]);
+    lignes(q(".env-hint .sound"), ["🎧 Բարձրացուցէք ձայնը", "Սարգիսին յօրինած մէկ վալսը կ՚ընկերակցի այս քարտին"]);
+    q(".env-hint p:last-child").textContent = "Հպեցէք պահարանին՝ զայն բանալու համար";
+    q(".seal").textContent = "Ս";
+    envelope.setAttribute("aria-label", "Բանալ պահարանը");
+    card.setAttribute("aria-label", "Շրջել քարտը");
+    hint.textContent = "Հպեցէք քարտին՝ զայն շրջելու համար";
+    lignes(q(".back .message"), T.message);
+    q(".back .names").textContent = T.noms;
+    q(".back .credit").textContent = T.credit;
+    q(".front img").alt = "Նկար՝ կապոյտ մազերով խեղկատակ մը, աչքերը փակ, մանիշակագոյն դաշնամուրի մը առջեւ։";
+    document.querySelectorAll("#photos img").forEach((i) => { i.alt = "Սարգիսին լուսանկարը"; });
+    $("musicBtn").textContent = T.ecouter;
+    $("musicBtn").setAttribute("aria-label", T.ariaEcouter);
+    $("musicBtn").title = "«Փոքրիկ վալս», Սարգիսին յօրինումը";
+    $("dlBtn").title = "Ներբեռնել քարտը";
+    $("dlBtn").setAttribute("aria-label", "Ներբեռնել քարտը");
+  }
 
   // Prénom personnalisé : ...?pour=Marie
   const pour = (new URLSearchParams(location.search).get("pour") || "").trim().slice(0, 40);
@@ -413,8 +476,8 @@
   const music = $("music"), musicBtn = $("musicBtn");
   let fadeTimer = null;
   function setBtn(playing) {
-    musicBtn.textContent = playing ? "❚❚ Petite Valse" : "♪ Écouter sa Petite Valse";
-    musicBtn.setAttribute("aria-label", playing ? "Mettre la musique en pause" : "Écouter la Petite Valse de Sarkis");
+    musicBtn.textContent = playing ? T.enCours : T.ecouter;
+    musicBtn.setAttribute("aria-label", playing ? T.ariaPause : T.ariaEcouter);
     musicBtn.classList.toggle("invite", !playing);
   }
   function startMusic() {
@@ -479,16 +542,16 @@
     const cx = x0 + W / 2;
     let y = pad + W * .06 + ph + W * .2;
     if (pour) {
-      g.font = `italic ${W * .055}px "Cormorant Garamond"`; g.fillStyle = "#5d5548";
+      g.font = `${T.italique}${W * T.tailles.pour}px ${T.policeItalique}`; g.fillStyle = "#5d5548";
       g.fillText(pour + ",", cx, y - W * .06); g.fillStyle = "#2b2925";
     }
-    g.font = `${W * .048}px Prata`;
-    g.fillText("Merci d'avoir accompagné Sarkis", cx, y + W * .04);
-    g.fillText("Au bout du chemin…", cx, y + W * .04 + W * .077);
-    g.font = `${W * .036}px Prata`;
-    g.fillText("Anaid, Haïg et David", cx, pad + H * .8);
-    g.font = `italic ${W * .032}px "Cormorant Garamond"`; g.fillStyle = "#8a8378";
-    g.fillText("Peinture et « Petite Valse » de Sarkis Nazar", cx, pad + H * .955);
+    g.font = `${W * T.tailles.message}px ${T.police}`;
+    g.fillText(T.message[0], cx, y + W * .04);
+    g.fillText(T.message[1], cx, y + W * .04 + W * .077);
+    g.font = `${W * .036}px ${T.police}`;
+    g.fillText(T.noms, cx, pad + H * .8);
+    g.font = `${T.italique}${W * T.tailles.credit}px ${T.policeItalique}`; g.fillStyle = "#8a8378";
+    g.fillText(T.credit, cx, pad + H * .955);
     const a = document.createElement("a");
     a.download = "carte-sarkis.png";
     a.href = c.toDataURL("image/png");
