@@ -333,17 +333,17 @@
   const envScene = $("envScene"), envelope = $("envelope"), cardScene = $("cardScene");
   const card = $("card"), tilt = $("tilt"), hint = $("hint"), toolbar = $("toolbar");
 
-  // Langue : français, ou arménien occidental avec ...?pour=Marie&lang=hy
+  // Langue : français, ou arménien oriental (Arménie) avec ...?pour=Marie&lang=hy
   const hy = (new URLSearchParams(location.search).get("lang") || "").toLowerCase() === "hy";
   const T = hy ? {
-    titre: "Շնորհակալ ենք, որ ընկերակցեցաք Սարգիսին",
-    message: ["Շնորհակալ ենք, որ ընկերակցեցաք Սարգիսին", "Մինչեւ ճամբուն ծայրը…"],
-    noms: "Անահիտ, Հայկ եւ Դաւիթ",
-    credit: "Նկարը եւ «Փոքրիկ վալս»ը՝ Սարգիս Նազարի",
-    ecouter: "♪ Լսել իր «Փոքրիկ վալս»ը",
+    titre: "Շնորհակալ ենք, որ ուղեկցեցիք Սարգսին",
+    message: ["Շնորհակալ ենք, որ ուղեկցեցիք Սարգսին", "Մինչև ճանապարհի վերջը…"],
+    noms: "Անահիտ, Հայկ և Դավիթ",
+    credit: "Նկարը և «Փոքրիկ վալսը»՝ Սարգիս Նազարի",
+    ecouter: "♪ Լսել նրա «Փոքրիկ վալսը»",
     enCours: "❚❚ Փոքրիկ վալս",
-    ariaEcouter: "Լսել Սարգիսին «Փոքրիկ վալս»ը",
-    ariaPause: "Դադրեցնել երաժշտութիւնը",
+    ariaEcouter: "Լսել Սարգսի «Փոքրիկ վալսը»",
+    ariaPause: "Դադարեցնել երաժշտությունը",
     police: '"Noto Serif Armenian"', policeItalique: '"Noto Serif Armenian"', italique: "",
     tailles: { pour: .048, message: .039, credit: .028 }
   } : {
@@ -366,22 +366,22 @@
     document.head.append(police);
     const q = (s) => document.querySelector(s);
     const lignes = (el, textes) => el.replaceChildren(textes[0], document.createElement("br"), textes[1]);
-    lignes(q(".env-hint .sound"), ["🎧 Բարձրացուցէք ձայնը", "Սարգիսին յօրինած մէկ վալսը կ՚ընկերակցի այս քարտին"]);
-    q(".env-hint p:last-child").textContent = "Հպեցէք պահարանին՝ զայն բանալու համար";
+    lignes(q(".env-hint .sound"), ["🎧 Բարձրացրեք ձայնը", "Սարգսի հորինած վալսն ուղեկցում է այս բացիկին"]);
+    q(".env-hint p:last-child").textContent = "Հպեք ծրարին՝ այն բացելու համար";
     q(".seal").textContent = "Ս";
-    envelope.setAttribute("aria-label", "Բանալ պահարանը");
-    card.setAttribute("aria-label", "Շրջել քարտը");
-    hint.textContent = "Հպեցէք քարտին՝ զայն շրջելու համար";
+    envelope.setAttribute("aria-label", "Բացել ծրարը");
+    card.setAttribute("aria-label", "Շրջել բացիկը");
+    hint.textContent = "Հպեք բացիկին՝ այն շրջելու համար";
     lignes(q(".back .message"), T.message);
     q(".back .names").textContent = T.noms;
     q(".back .credit").textContent = T.credit;
-    q(".front img").alt = "Նկար՝ կապոյտ մազերով խեղկատակ մը, աչքերը փակ, մանիշակագոյն դաշնամուրի մը առջեւ։";
-    document.querySelectorAll("#photos img").forEach((i) => { i.alt = "Սարգիսին լուսանկարը"; });
+    q(".front img").alt = "Նկար՝ կապույտ մազերով ծաղրածու, փակ աչքերով, մանուշակագույն դաշնամուրի առջև։";
+    document.querySelectorAll("#photos img").forEach((i) => { i.alt = "Սարգսի լուսանկարը"; });
     $("musicBtn").textContent = T.ecouter;
     $("musicBtn").setAttribute("aria-label", T.ariaEcouter);
-    $("musicBtn").title = "«Փոքրիկ վալս», Սարգիսին յօրինումը";
-    $("dlBtn").title = "Ներբեռնել քարտը";
-    $("dlBtn").setAttribute("aria-label", "Ներբեռնել քարտը");
+    $("musicBtn").title = "«Փոքրիկ վալս», Սարգսի ստեղծագործությունը";
+    $("dlBtn").title = "Ներբեռնել բացիկը";
+    $("dlBtn").setAttribute("aria-label", "Ներբեռնել բացիկը");
   }
 
   // Prénom personnalisé : ...?pour=Marie
