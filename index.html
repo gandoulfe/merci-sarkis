@@ -519,13 +519,16 @@
     if (slideTimer || calme) return;
     diapoAttend = !dejaRetournee;
     if (diapoAttend) return;
-    slideTimer = setInterval(() => {
+    const suivante = () => {
       slides[cur].classList.remove("on");
       cur = (cur + 1) % slides.length;
       slides[cur].classList.add("on");
-    }, 4500);
+      slideTimer = setTimeout(suivante, 4500);
+    };
+    // La première photo laisse vite la place, pour montrer que les photos défilent
+    slideTimer = setTimeout(suivante, cur === 0 ? 2000 : 4500);
   }
-  function stopSlides() { clearInterval(slideTimer); slideTimer = null; diapoAttend = false; }
+  function stopSlides() { clearTimeout(slideTimer); slideTimer = null; diapoAttend = false; }
   music.addEventListener("play", startSlides);
   music.addEventListener("pause", stopSlides);
   // À la fin de la valse, on revient en fondu sur la première photo (la terrasse).
