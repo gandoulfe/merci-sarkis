@@ -443,8 +443,10 @@
   });
 
   // Retournement : clic, toucher, glissement, clavier
-  let flipped = false, dejaRetournee = false;
+  let flipped = false, dejaRetournee = false, finAuto = 0;
   function flip(dir) {
+    // Un toucher pendant le retournement automatique la ferait repartir aussitôt en arrière
+    if (performance.now() < finAuto) return;
     flipped = !flipped;
     dejaRetournee = true;
     stat("retournement");
@@ -457,6 +459,7 @@
     if (dejaRetournee) return;
     if (document.hidden) { setTimeout(retournerSeule, 3000); return; }
     flipped = dejaRetournee = true;
+    finAuto = performance.now() + 1300;
     card.classList.add("flipped");
   }
   let startX = null, startY = null;
