@@ -9,8 +9,8 @@ LIENS PERSONNALISÉS
    Le prénom s'affiche sur l'enveloppe et au verso.
 
 VERSION ARMÉNIENNE
-   Ajoutez &lang=hy à la fin du lien :
-   https://gandoulfe.github.io/merci-sarkis/?pour=Marie&lang=hy
+   https://gandoulfe.github.io/merci-sarkis/hy/?pour=Marie
+   (l'aperçu du lien est aussi en arménien ; &lang=hy marche toujours)
    Le prénom s'affiche tel qu'il est écrit dans le lien (?pour=Մարի possible).
 
 MUSIQUE
