@@ -438,16 +438,26 @@
       toolbar.classList.add("visible");
       card.focus({ preventScroll: true });
     }, 1000);
-    setTimeout(() => hint.classList.add("visible"), 2200);
+    setTimeout(() => { if (!dejaRetournee) hint.classList.add("visible"); }, 2200);
+    setTimeout(retournerSeule, 9000); // 1 s d'apparition + 8 s de peinture
   });
 
   // Retournement : clic, toucher, glissement, clavier
-  let flipped = false;
+  let flipped = false, dejaRetournee = false;
   function flip(dir) {
     flipped = !flipped;
+    dejaRetournee = true;
     stat("retournement");
     card.classList.toggle("flipped", flipped);
     hint.classList.remove("visible");
+  }
+  // Sans geste de la personne, la carte se retourne une fois toute seule pour montrer le message.
+  // Ce retournement n'est pas compté dans les statistiques, et l'aide reste affichée.
+  function retournerSeule() {
+    if (dejaRetournee) return;
+    if (document.hidden) { setTimeout(retournerSeule, 3000); return; }
+    flipped = dejaRetournee = true;
+    card.classList.add("flipped");
   }
   let startX = null, startY = null;
   card.addEventListener("pointerdown", (e) => { startX = e.clientX; startY = e.clientY; });
